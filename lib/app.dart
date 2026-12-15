@@ -1,3 +1,4 @@
+import 'package:customer_app/app_shell/navigation/app_router.dart';
 import 'package:customer_app/core/theme/app_theme.dart';
 import 'package:customer_app/core/theme/theme_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,11 +10,11 @@ class App extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(themeConfigProvider);
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'RestaurantWave',
       theme: AppTheme.build(config, Brightness.light),
       darkTheme: AppTheme.build(config, Brightness.dark),
-      home: const Scaffold(body: Center(child: Text('Hello World!'))),
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }
